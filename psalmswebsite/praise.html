@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Praises</title>
     <style>
-       
-       
-            * {
+        * {
             box-sizing: border-box;
         }
 
@@ -57,6 +55,7 @@
             font-size: 42px;
             color: #D4AF37;
             padding: 25px 10px;
+            
             margin: 0;
             background: linear-gradient(135deg, #312E81, #111827);
             border-bottom: 2px solid #D4AF37;
@@ -67,46 +66,96 @@
         .praises {
             text-align: center;
             padding: 30px 20px;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
         .praises h1 {
             color: #D4AF37;
-            font-size: 30px;
+            font-size: 50px;
             margin-bottom: 30px;
+            text-shadow: -6px 0px  3px rgb(7, 28, 255);
+
         }
 
-        /* Praise cards */
-        .container {
+        /* Stage Display Card */
+        #stage {
+            min-height: 110px;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 18px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .container span {
-            display: block;
+            justify-content: center;
             width: 100%;
-            padding: 22px 25px;
+            padding: 25px;
+            margin-bottom: 30px;
             background: #F8F5ED;
             color: #312E81;
             border-left: 6px solid #D4AF37;
             border-radius: 12px;
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 600;
             line-height: 1.5;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
-            transition: transform 0.3s ease,
-            background 0.3s ease,
-            box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         }
 
-        .container span:hover {
-            transform: translateY(-5px);
-            background: #FFF8E1;
-            box-shadow: 0 8px 20px rgba(212,175,55,0.2);
+        /* Hide the card smoothly when empty */
+        #stage:empty {
+            display: none;
+        }
+
+        /* Button Group */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        button {
+            padding: 25px 38px;
+            border-radius: 10px;
+            border: 2px solid #D4AF37;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 35px;
+        }
+
+        #givepraise {
+            background-color: #D4AF37;
+            color: #111827;
+        }
+
+        #givepraise:hover {
+            background-color: #F8F5ED;
+            transform: translateY(-2px);
+        }
+
+        #clearpraise {
+            background-color: #1E1B4B;
+            color: #F8F5ED;
+        }
+
+        #clearpraise:hover {
+            background-color: #312E81;
+            color: #D4AF37;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
         }
 
         /* Mobile screens */
@@ -115,9 +164,14 @@
                 font-size: 32px;
             }
 
-            .container span {
-                font-size: 19px;
-                padding: 18px 15px;
+            #stage {
+                font-size: 20px;
+                padding: 20px 15px;
+            }
+
+            button {
+                width: 100%;
+                font-size: 18px;
             }
 
             .nav-bar ul {
@@ -129,53 +183,86 @@
                 padding: 9px;
             }
         }
-
-           
     </style>
 </head>
 <body>
     <nav class="nav-bar">
-        <ul class="nav-menu">
-            <li><a href="index.html">Home</a></li>
+        <ul>
+            <li><a href="#">Home</a></li>
             <li><a href="Verses.html">Verses</a></li>
             <li><a href="psalm.html">Daily Psalms</a></li>
-             <li><a href="proverb.html">Proverbs</a></li>
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="Myverses.html">My psalm Verses</a></li>
             <li><a href="praise.html">Praises</a></li>
-            </ul>
+        </ul>
     </nav>
 
-<main>
+    <main>
         <div class="title">
-        <h1>Praises</h1>
+            <h1>Praises</h1>
         </div>
 
         <section class="praises">
-        
-            <div class="container">
-            <span >Have Mercy on me Lord</span>
-            <span> Are You Lord You Are Clothed In Majesty </span>
-            <span >Praise Be To You Lord  </span>
-            <span >I Love You Lord My Strength  </span>
-            <span >No  one Can Fathom The Work of GOD   </span>
-            <span >Thank you Lord for helping me when I was in distress in 2017</span>
-            <span >how profound are your thoughts Lord </span>
-            <span >I love The most high God and His Son jesus Christ </span>
-            <span >Please Lord restore my vision </span>
-            <span >Lord i wait for you </span>
-            <span >Thank you Lord for your protection </span>
-            <span >Thank you Lord for your counsel and guidance</span>
-            <span >For What you have done I'll always Praise You </span>
-            <span >Thank you Lord For Your promises</span>
-            <span >Thank you lord for giving me intellegence</span>
-            <span >Lord please restore my vision </span>
-            <span >I Love You Lord </span>
-            <span >Jesus is Lord</span>
-            <span>No one can fathom your works</span>
-            <span >You formed the mountains by your power</span>
-            </section>
-        </div>
+            <h1>I LOVE YOU LORD MY STRENGTH</h1>
+            <div id="stage"></div>
+            
+            <div class="button-group">
+                <button id="givepraise">Tap to reveal praise</button>
+                <button id="clearpraise">Tap to clear praise</button>
+            </div>
+        </section>
     </main>
+
+    <script>
+        const praise = [
+            `Have Mercy on me Lord`,
+            `Are You Lord You Are Clothed In Majesty`,
+            `Praise Be To You Lord`,
+            `I Love You Lord My Strength`,
+            `No one Can Fathom The Work of GOD`,
+            `Thank you Lord for helping me when I was in distress in 2017`,
+            `how profound are your thoughts Lord`,
+            `I love The most high God and His Son jesus Christ`,
+            `Please Lord restore my vision`,
+            `Lord i wait for you`,
+            `Thank you Lord for your protection`,
+            `Thank you Lord for your counsel and guidance`,
+            `For What you have done I'll always Praise You`,
+            `Thank you Lord For Your promises`,
+            `Thank you lord for giving me intelligence`,
+            `Lord please restore my vision`,
+            `I Love You Lord`,
+            `Jesus is Lord`,
+            `No one can fathom your works`,
+            `You formed the mountains by your power`
+        ];
+
+        const stage = document.getElementById("stage");
+        const givePraise = document.getElementById("givepraise");
+        const clearPraise = document.getElementById("clearpraise");
+
+        let lastIndex = -1; // Tracks the previous phrase
+
+        givePraise.addEventListener("click", function () {
+            let randomIndex;
+
+            do {
+                randomIndex = Math.floor(Math.random() * praise.length);
+            } while (randomIndex === lastIndex && praise.length > 1);
+
+            lastIndex = randomIndex;
+            stage.textContent = praise[randomIndex];
+
+            stage.classList.remove("fade-in");
+            void stage.offsetWidth;
+            stage.classList.add("fade-in");
+        });
+
+        clearPraise.addEventListener("click", function () {
+            stage.textContent = "";
+            stage.classList.remove("fade-in");
+            lastIndex = -1;
+        });
+    </script>
 </body>
 </html>
