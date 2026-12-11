@@ -263,6 +263,36 @@
             stage.classList.remove("fade-in");
             lastIndex = -1;
         });
+
+        
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = navMenu.querySelectorAll('a');
+
+        function toggleMenu() {
+            const isOpen = navMenu.classList.toggle('open');
+            hamburgerBtn.classList.toggle('active');
+            hamburgerBtn.setAttribute('aria-expanded', isOpen);
+        }
+
+        function closeMenu() {
+            navMenu.classList.remove('open');
+            hamburgerBtn.classList.remove('active');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        hamburgerBtn.addEventListener('click', toggleMenu);
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('.nav-bar')) {
+                closeMenu();
+            }
+        });
+   
     </script>
 </body>
 </html>
