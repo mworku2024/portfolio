@@ -1,494 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Psalms | Reflections &amp; Inspiration</title>
-    <style>
-        :root {
-            --bg-top: #000c40;
-            --bg-bottom: #334155;
-            --nav-bg: #1E1B4B;
-            --nav-hover: #312E81;
-            --gold: #D4AF37;
-            --gold-bright: #eab308;
-            --text-light: #F8F5ED;
-            --text-muted: #CBD5E1;
-            --card-bg: rgba(15, 23, 42, 0.65);
-        }
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael Worku | Front End Developer</title>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        <style>
+            body{
+                margin:0;
+                font-family: Arial, Helvetica, sans-serif;
+                background: #0f0f0f;
+                color: #fff;
+            }
+            #hero{
+                text-align: center;
+                padding: 120px 20px;
+                background: linear-gradient(135deg,#0072ff,#00c6ff);
+                animation: fadeIn 1s ease;
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-            color: var(--text-light);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.7;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Navigation */
-        .nav-bar {
-            background: var(--nav-bg);
-            border-bottom: 2px solid var(--gold);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 12px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-logo {
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 1.45rem;
-            font-weight: bold;
-            color: var(--gold);
-            text-decoration: none;
-            letter-spacing: 0.5px;
-        }
-
-        .menu-bar {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            list-style: none;
-        }
-
-        .menu-bar a {
-            display: block;
-            text-decoration: none;
-            color: var(--text-light);
-            padding: 8px 14px;
-            font-size: 16px;
-            font-weight: 500;
-            border-radius: 8px;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        .menu-bar a:hover,
-        .menu-bar a.active {
-            color: var(--gold);
-            background: var(--nav-hover);
-        }
-
-        /* Hamburger Button (Hidden on Desktop) */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 30px;
-            height: 22px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            z-index: 1001;
-        }
-
-        .hamburger .bar {
-            width: 100%;
-            height: 3px;
-            background-color: var(--gold);
-            border-radius: 3px;
-            transition: all 0.3s ease-in-out;
-        }
-
-        .hamburger.active .bar:nth-child(1) {
-            transform: translateY(9.5px) rotate(45deg);
-        }
-
-        .hamburger.active .bar:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active .bar:nth-child(3) {
-            transform: translateY(-9.5px) rotate(-45deg);
-        }
-
-        /* Main Layout */
-        main {
-            flex: 1;
-        }
-
-        /* Hero Section */
-        .hero {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 520px;
-            background-image: linear-gradient(rgba(0, 12, 64, 0.45), rgba(0, 12, 64, 0.65)), url("psalms150.webp");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            padding: 20px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .hero-content {
-            text-align: center;
-            max-width: 720px;
-            padding: 32px 40px;
-            background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .hero-content h1 {
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 2.75rem;
-            color: var(--gold);
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
-        }
-
-        .hero-content p {
-            font-size: 1.15rem;
-            color: var(--text-light);
-            opacity: 0.95;
-        }
-
-        /* Container & Cards */
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 50px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-left: 4px solid var(--gold);
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-        }
-
-        .section-heading {
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 1.85rem;
-            color: var(--gold);
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
-        }
-
-        /* Psalm Reflection Typography */
-        .psalm-text p {
-            font-size: 1.18rem;
-            line-height: 1.85;
-            color: var(--text-light);
-            margin-bottom: 20px;
-        }
-
-        .psalm-text p:last-child {
-            margin-bottom: 0;
-        }
-
-        .first::first-letter {
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 3.6rem;
-            font-weight: bold;
-            color: var(--gold-bright);
-            float: left;
-            margin-right: 12px;
-            line-height: 0.85;
-            padding-top: 4px;
-        }
-
-        /* About Me Section */
-        .about-subtitle {
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 1.35rem;
-            color: var(--text-light);
-            margin-bottom: 18px;
-            line-height: 1.4;
-        }
-
-        .about-text p {
-            font-size: 1.08rem;
-            line-height: 1.85;
-            color: var(--text-muted);
-            margin-bottom: 18px;
-        }
-
-        .about-text p:last-of-type {
-            margin-bottom: 0;
-        }
-
-        .about-highlights {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .badge {
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--gold);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        /* Footer */
-        footer {
-            background: #090d16;
-            text-align: center;
-            padding: 24px 20px;
-            border-top: 2px solid var(--gold);
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        footer p + p {
-            margin-top: 6px;
-            font-size: 0.88rem;
-            opacity: 0.8;
-        }
-
-        /* Responsive Mobile & Tablet Adjustments */
-        @media (max-width: 820px) {
-            .hamburger {
-                display: flex;
+            }
+            #hero h1{
+                font-size: 60px;
+                margin: 0;
+                font-weight: bold;
+            }
+            #hero p {
+                font-size: 22px;
+                margin-top: 10px;
+                opacity: 0.9;
             }
 
-            .menu-bar {
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: #17143b;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0;
-                max-height: 0;
+            #projects{
+                max-width: 1100px;
+                margin:60px auto;
+                padding: 20px;
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+                gap: 30px;
+
+            }
+            .project-card{
+                background: #1e1e1e;
+                border-radius: 15px;
                 overflow: hidden;
+                box-shadow: 0 0 20px rgba(0,0,0,0.4);
+                transform: translateY(20px);
                 opacity: 0;
-                border-bottom: 2px solid transparent;
-                transition: max-height 0.35s ease, opacity 0.3s ease;
+                animation: slideUp 0.8s ease forwards;
+            }
+            .project-card img{
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+
+            }
+            .project-card h3{
+                margin: 15px;
+                font-size: 24px;
+            }
+            .project-card p {
+                margin: 0 15px 20px;
+                opacity: 0.8;
+            }
+            .buttons{
+                display: flex;
+                gap: 10px;
+                padding: 0 15px 20px;
+            }
+            .buttons a {
+                flex: 1;
+                text-align: center;
+                padding: 10px;
+                background: #0072ff;
+                color: white;
+                text-decoration: none;
+                border-radius: 8px;
+                transition: 0.3s;
+                font-weight: bold;
+            }
+            .buttons a:hover {
+                background: #00c6ff;
+                transform: scale(1.05);
             }
 
-            .menu-bar.open {
-                max-height: 450px;
-                opacity: 1;
-                border-bottom: 2px solid var(--gold);
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+            #skills {
+                max-width: 900px;
+                margin: 60px auto;
+                padding: 20px;
+                text-align: center;
             }
 
-            .menu-bar li {
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            .skills h2 {
+                font-size: 36px;
+                margin-bottom: 20px;
             }
 
-            .menu-bar li:last-child {
-                border-bottom: none;
+            .skill-list {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
             }
 
-            .menu-bar a {
-                padding: 14px 24px;
-                border-radius: 0;
-                text-align: left;
-                font-size: 1.05rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                height: 360px;
+            .skill {
+                background: #1e1e1e;
+                padding: 12px 20px;
+                border-radius: 8px;
+                font-size: 18px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.3);
+                transition: 0.3s;
             }
 
-            .hero-content {
-                padding: 24px 20px;
+            .skill:hover {
+                background: #0072ff;
+                transform: translateY(-5px);
+            }
+            .project-card:nth-child(1) { animation-delay: .1s; }
+            .project-card:nth-child(2) { animation-delay: .2s; }
+            .project-card:nth-child(3) { animation-delay: .3s; }
+            .project-card:nth-child(4) { animation-delay: .4s; }
+            /* Animations */
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
             }
 
-            .hero-content h1 {
-                font-size: 2rem;
+            @keyframes slideUp {
+                from { opacity: 0; transform: translateY(40px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .nav-bar ul{
+                display: flex;
+                gap: 30px;
+                margin: 0;
+                padding: 0;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            li {
+                list-style-type: none;
+
+
+            }
+            nav a {
+                text-decoration: none;
+                color: white;
+                padding: 7px;
+            }
+            .nav-bar{
+                background: #111;
+                padding: 20px;
+
+            }
+            .nav-bar a:hover{
+                background:linear-gradient(135deg,#0072ff,#00c6ff);
+                cursor: pointer;
+
+                border-radius: 10px;
+                text-decoration: none;
+
             }
 
-            .hero-content p {
-                font-size: 1rem;
-            }
+        </style>
+    </head>
+    <body>
 
-            .container {
-                padding: 30px 16px;
-                gap: 28px;
-            }
-
-            .card {
-                padding: 26px 22px;
-            }
-
-            .psalm-text p {
-                font-size: 1.05rem;
-            }
-
-            .first::first-letter {
-                font-size: 3rem;
-            }
-
-            .about-subtitle {
-                font-size: 1.2rem;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Navigation -->
-    <nav class="nav-bar" aria-label="Main Navigation">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">Psalms</a>
-
-            <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
-
-            <ul class="menu-bar" id="nav-menu">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="Verses.html">Verses</a></li>
-                <li><a href="psalm.html">Daily Psalms</a></li>
-                <li><a href="proverb.html">Proverbs</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="Myverses.html">My Psalm Verses</a></li>
-                <li><a href="praise.html">Praises</a></li>
+        <nav class="nav-bar">
+            <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
             </ul>
-        </div>
-    </nav>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <h1>The Book of Psalms</h1>
-                <p>Words of hope, honesty, worship, and peace for every season of life.</p>
-            </div>
+        </nav>
+
+        <section id="hero">
+        <h1>Hi, I'm Michael Worku</h1>
+        <p>Front-End Developer • Building Modern, Responsive Web Experiences</p>
         </section>
+        <section id="projects">
+            <div class="project-card">
+                <img  src="movie.png" alt="movie">
+            <h3>Movie Streaming App</h3>
+            <p>A modern streaming UI with responsive card, hover effects and clean layout</p>
+                <div class="buttons">
+                <a href="/moviestreaming/index.html"> Live Demo</a>
+                <a href="#">Source code</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="psalms150.webp" alt="psalm">
+            <h3>Psalms Website</h3>
+            <p>A responsive digital experience inspired by the Book of Psalms, featuring a clean layout, typography, and interactive navigation.</p>
+                <div class="buttons">
+                <a href='/psalmswebsite/index.html'>Live Demo</a>
+                <a href="">Source code</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="img3.jpg" alt="food">
+            <h3>Restaurant Website</h3>
+            <p>Responsive restaurant website featuring a hero section, menu layout, reusable components, and mobile-friendly CSS..</p>
+                <div class="buttons">
+                <a href="/restaurantwebsite/index1.html">Live Demo</a>
+                <a href="#">Source code</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="/coffeeshopwebsite/images/coffee.png" alt="food">
+            <h3>Coffee shop website</h3>
+            <p> </p>
+                <div class="buttons">
+                <a href="/coffeeshopwebsite/index.html">Live Demo</a>
+                <a href="">Source code</a>
+                </div>
+                </div>
+            <div class="project-card">
+                <img src="/hometown/images/Denver.jpg" alt="food">
+            <h3>Home Town website</h3>
+            <p>Visit denver website</p>
+                <div class="buttons">
+                <a href="/hometown/index-3.html">Live Demo</a>
+                <a href="#">Source code</a>
+                </div>
 
-        <div class="container">
-            <!-- Reflection Section -->
-            <section class="card psalm-text" aria-labelledby="reflection-heading">
-                <h2 id="reflection-heading" class="section-heading">Why I Love the Psalms</h2>
-                <p class="first">
-                    I love the Psalms because they speak to every season of life. When I am happy, thankful, worried, discouraged, or searching for peace, I can find words in the Psalms that express what is in my heart. The Psalms remind me that I am not alone.
-                </p>
-                <p>
-                    They teach me to trust God during difficult times, to be thankful during good times, and to keep my faith when I don't understand what is happening. What I love most is that the Psalms are honest. They show joy, fear, sadness, hope, and faith. They remind me that I can bring my true feelings to God and still trust Him.
-                </p>
-                <p>
-                    For me, the Psalms are more than just words on a page. They are a source of encouragement, peace, wisdom, and faith that I can return to again and again.
-                </p>
-            </section>
-
-            <!-- About Me Section -->
-            <section id="about" class="card" aria-labelledby="about-heading">
-                <h2 id="about-heading" class="section-heading">About Me</h2>
-                <div class="about-text">
-                    <h3 class="about-subtitle">Overcoming Adversity Through Faith, Perseverance, and Education</h3>
-
-                    <p>
-                        Hello! I'm <strong>Michael Worku</strong>. My journey has been shaped by challenges that I never expected to face. In 2017, I experienced a severe mental health breakdown that changed the direction of my life. During that difficult period, I was diagnosed with schizophrenia, and I also experienced the loss of vision in my left eye. These experiences affected nearly every aspect of my life, including my confidence, independence, mental well-being, and ability to pursue my educational and professional goals.
-                    </p>
-
-                    <p>
-                        Living with a mental health disability while adjusting to vision loss was extremely difficult. I struggled with depression, uncertainty about my future, and the emotional weight of trying to understand and accept the changes in my life. There were times when even ordinary daily activities felt overwhelming. I questioned whether I would ever be able to return to school, develop a career, or achieve the goals I once imagined for myself. However, I gradually learned that my circumstances did not have to determine my future. Overcoming these challenges has been a gradual process that has required patience, discipline, and determination.
-                    </p>
-
-                    <p>
-                        One of the most meaningful sources of strength in my journey has been my Christian faith. During particularly difficult periods, I began incorporating meditation, prayer, and memorization of Psalm 119 into my daily routine. Memorizing Scripture gave me something positive to focus on when I struggled emotionally. It helped me develop patience, maintain hope, and remind myself that difficult circumstances do not eliminate the possibility of a meaningful future. Meditation also helped me become more intentional about managing stress and finding moments of peace.
-                    </p>
-
-                    <p>
-                        My recovery has not been a straight line, and I continue to experience challenges. Nevertheless, I have learned to approach life one day at a time rather than allowing setbacks to convince me that progress is impossible. Despite my disabilities, I have continued working toward developing practical skills and building a future in technology. I have studied computer information systems and independently developed my knowledge of HTML, CSS, and JavaScript. Through consistent learning and practice, I have built websites and created projects that demonstrate my growing technical abilities.
-                    </p>
-
-                    <p>
-                        I have also developed an interest in computer hardware, troubleshooting, and technical support. Rather than allowing my circumstances to prevent me from pursuing my interests, I began exploring ways to turn my knowledge into something that could benefit others. This led me to develop <strong>Hawassa Tech Solutions</strong>, an initiative focused on providing affordable computer repair, technical support, and website design services. Building websites and learning computer repair have given me a renewed sense of purpose, showing me that I can still contribute, solve problems, and work toward independence despite the obstacles I face.
-                    </p>
-
-                    <p>
-                        Living with disabilities has also changed how I view education. I understand that my path may require additional time, flexibility, and persistence, and I have developed resilience and an appreciation for every opportunity to learn. I am determined to continue my education and pursue a career in information technology, with a particular interest in cybersecurity.
-                    </p>
-
-                    <p>
-                        My experiences have taught me that disability does not define a person's potential. Although 2017 brought some of the most difficult moments of my life, it did not bring an end to my dreams. I cannot change the challenges I have experienced, but I can choose how I respond to them. My goal is not only to overcome obstacles for myself, but also to use the knowledge and skills I develop to help others—demonstrating that determination, faith, education, and perseverance can help a person rediscover purpose and continue moving forward.
-                    </p>
-
-                    <div class="about-highlights">
-                        <span class="badge">Psalm 119</span>
-                        <span class="badge">Web Development</span>
-                        <span class="badge">IT &amp; Cybersecurity</span>
-                        <span class="badge">Hawassa Tech Solutions</span>
-                    </div>
+            </div>
+            <div class="weather-app">
+                <img src="/weatherapp/images/clouds.png" alt="food">
+            <h3>Weather app</h3>
+            <p>weather website</p>
+                <div class="buttons">
+                <a href="/weatherapp/index.html">Live Demo</a>
+                <a href="#">Source code</a>
                 </div>
             </section>
-        </div>
-    </main>
+            <section id="skills">
+            <h2>Skills</h2>
+                <div class="skill-list">
+                <div class="skill">HTML</div>
+                <div class="skill">CSS</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">Responsive Design</div>
+                <div class="skill">Git - Github</div>
+                <div class="skill">Deployment</div>
+                <div class="skill">React(Learning)</div>
+                </div>
+            </section>
 
-    <footer>
-        <p>&copy; 2026 Michael Worku</p>
-        <p>A personal project inspired by the Psalms.</p>
-    </footer>
-
-    <!-- Mobile Navigation Script -->
-    <script>
-        const hamburgerBtn = document.getElementById('hamburger-btn');
-        const navMenu = document.getElementById('nav-menu');
-        const navLinks = navMenu.querySelectorAll('a');
-
-        function toggleMenu() {
-            const isOpen = navMenu.classList.toggle('open');
-            hamburgerBtn.classList.toggle('active');
-            hamburgerBtn.setAttribute('aria-expanded', isOpen);
-        }
-
-        function closeMenu() {
-            navMenu.classList.remove('open');
-            hamburgerBtn.classList.remove('active');
-            hamburgerBtn.setAttribute('aria-expanded', 'false');
-        }
-
-        hamburgerBtn.addEventListener('click', toggleMenu);
-
-        navLinks.forEach(link => {
-            link.addEventListener('click', closeMenu);
-        });
-
-        document.addEventListener('click', (event) => {
-            if (!event.target.closest('.nav-bar')) {
-                closeMenu();
-            }
-        });
-    </script>
-
-</body>
-</html>
+        </body>
+    </html>
