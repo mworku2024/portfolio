@@ -3,277 +3,251 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael Worku | Front End Developer</title>
 
-    <title>psalms</title>
         <style>
-            *{
-                box-sizing: border-box;
+            body{
+                margin:0;
+                font-family: Arial, Helvetica, sans-serif;
+                background: #0f0f0f;
+                color: #fff;
+            }
+            #hero{
+                text-align: center;
+                padding: 120px 20px;
+                background: linear-gradient(135deg,#0072ff,#00c6ff);
+                animation: fadeIn 1s ease;
 
             }
-            html , body{
-                width: 100%;
-                min-height: 100%;
-               
+            #hero h1{
+                font-size: 60px;
+                margin: 0;
+                font-weight: bold;
             }
-            body{
-                background: linear-gradient(#000c40 , #607d8b);
+            #hero p {
+                font-size: 22px;
+                margin-top: 10px;
+                opacity: 0.9;
+            }
+
+            #projects{
+                max-width: 1100px;
+                margin:60px auto;
+                padding: 20px;
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+                gap: 30px;
+
+            }
+            .project-card{
+                background: #1e1e1e;
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 0 20px rgba(0,0,0,0.4);
+                transform: translateY(20px);
+                opacity: 0;
+                animation: slideUp 0.8s ease forwards;
+            }
+            .project-card img{
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+
+            }
+            .project-card h3{
+                margin: 15px;
+                font-size: 24px;
+            }
+            .project-card p {
+                margin: 0 15px 20px;
+                opacity: 0.8;
+            }
+            .buttons{
+                display: flex;
+                gap: 10px;
+                padding: 0 15px 20px;
+            }
+            .buttons a {
+                flex: 1;
+                text-align: center;
+                padding: 10px;
+                background: #0072ff;
+                color: white;
+                text-decoration: none;
+                border-radius: 8px;
+                transition: 0.3s;
+                font-weight: bold;
+            }
+            .buttons a:hover {
+                background: #00c6ff;
+                transform: scale(1.05);
+            }
+
+            #skills {
+                max-width: 900px;
+                margin: 60px auto;
+                padding: 20px;
+                text-align: center;
+            }
+
+            .skills h2 {
+                font-size: 36px;
+                margin-bottom: 20px;
+            }
+
+            .skill-list {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .skill {
+                background: #1e1e1e;
+                padding: 12px 20px;
+                border-radius: 8px;
+                font-size: 18px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.3);
+                transition: 0.3s;
+            }
+
+            .skill:hover {
+                background: #0072ff;
+                transform: translateY(-5px);
+            }
+            .project-card:nth-child(1) { animation-delay: .1s; }
+            .project-card:nth-child(2) { animation-delay: .2s; }
+            .project-card:nth-child(3) { animation-delay: .3s; }
+            .project-card:nth-child(4) { animation-delay: .4s; }
+            /* Animations */
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+
+            @keyframes slideUp {
+                from { opacity: 0; transform: translateY(40px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .nav-bar ul{
+                display: flex;
+                gap: 30px;
                 margin: 0;
                 padding: 0;
-            }
-
-            .wrapper{
-                display: flex;
                 justify-content: center;
-                align-items: center;
-                width: 100%;
-                padding: 30px 0;
-            }
-            .images{
-                display: flex;
-                justify-content: center;
-                align-items: center;
                 flex-wrap: wrap;
-                gap: 10px;
             }
-            .images img{
-                width: 250px;
-                height: 160px;
-                object-fit: cover;
-                border-radius: 25px;
-            }
-            .btn{
-                display: flex;
-                justify-content: center;
-                gap: 5px;
-                padding: 5px;
-                background:linear-gradient(#000c40 , #607d8b);
-            }
-            .btn-1{
-                padding: 5px;
-                border-radius: 10px;
-                background-color:greenyellow;
-                font-weight: bold;
-                font-family: 'Times New Roman', Times, serif;
-
-            }
-            h2{
-                text-align: center;
-            }
-
-             /* Navigation */
-        .nav-bar {
-            background: #1E1B4B;
-            border-bottom: 2px solid #D4AF37;
-        }
-
-        .nav-bar ul {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            list-style: none;
-            margin: 0;
-            padding: 15px;
-        }
-
-        .nav-bar a {
-            display: block;
-            text-decoration: none;
-            color: #F8F5ED;
-            padding: 10px 15px;
-            font-size: 18px;
-            transition: 0.3s ease;
-        }
-
-        .nav-bar a:hover {
-            color: #D4AF37;
-            background: #312E81;
-            border-radius: 8px;
-        }
-            li{
-
-                padding: 10px;
-                border-radius: 10px;
-            }
-           
-
-            .content{
-
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 30px;
-                margin: 30px auto;
-                max-width: 1300px;
-                font-size: 20px;
-                line-height: 1.7;
-
-
+            li {
+                list-style-type: none;
 
 
             }
-            .content::first-letter{
-                font-size:35px;
-                font-weight: bold;
-
-            }
-
-     
-            
-         
-            
-            .hero{
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 30px;
-                max-width: 100%;
-                height: 650px;
-                background-size: cover;
-                background-position:center;
-                background-repeat: no-repeat;
-                margin: 0 auto ;
-                background-image: url("./images/psalms150.webp");
-
-            }
-
-            html{
-                scroll-behavior: smooth;
-            }
-
-            footer{
-                background: rgb(0, 0, 0);
-                text-align: center;
-                font-size: 22px;
-                padding: 10px 0;
-                border-top:dotted 2px green;
-            }
-
-            @media (max-width: 768px) {
-
-
-                main {
-                    padding: 20px 15px;
-                }
-                .hero{
-                    flex-direction: column;
-                    width: 100%;
-                    max-width: 400px;
-                    height: 220px;
-
-                }
-
-                .content{
-                    flex-direction: column;
-                    padding: 30px 20px;
-                    width: 100%;
-                    max-width: 600px;
-                }
-                .psalm-text{
-                    font-size: 1.1rem;
-                    line-height: 1.8;
-                }
-                .hero{
-                    height: 220px;
-                }
-                .first::first-letter{
-                    font-size: 3em;
-                }
-                .nav-bar ul{
-                    width: 100%;
-                    text-align: center;
-                }
-                .images img{
-                    width: 100%;
-                    max-width: 350px;
-                }
-
-            }
-            div,h2,p{
+            nav a {
+                text-decoration: none;
                 color: white;
+                padding: 7px;
             }
-            .first::first-letter{
-               font-size: 3.5em;
-               font-weight: bold;
-               color: goldenrod;
-               margin-right: 8px;
-               line-height: 0.9;
+            .nav-bar{
+                background: #111;
+                padding: 20px;
+
             }
-            .psalm-text{
-                width: 100%;
-                max-width: 950px;
-                font-size:1.25em ;
-                line-height: 1.8;
-                text-align: left;
-                
-              }
-              .psalm-text p{
-                margin: 0;
-              }
-            .hero-content{
-                text-align: center;
-                padding: 25px 35px;
-                background: rgba(0, 0, 0, 0.55);
-                border-radius: 15px;
-                margin-bottom: 60px;
+            .nav-bar a:hover{
+                background:linear-gradient(135deg,#0072ff,#00c6ff);
+                cursor: pointer;
+
+                border-radius: 10px;
+                text-decoration: none;
+
             }
+
         </style>
     </head>
     <body>
 
-        <!-- nav section -->
-
         <nav class="nav-bar">
-            <ul class="menu-bar">
-             <li><a href="index.html">Home</a></li>
-            <li><a href="Verses.html">Verses</a></li>
-            <li><a href="psalm.html">Daily Psalms</a></li>
-             <li><a href="proverb.html">Proverbs</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="Myverses.html">My psalm Verses</a></li>
-            <li><a href="praise.html">Praises</a></li>
+            <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
             </ul>
+
         </nav>
 
-        <main>
-            <!-- hero section  -->
-
-
-            <section class="hero">
-
-            </section>
-
-
-
-            <!-- paragraph section -->
-            <section class="content">
-
-                <div  class="psalm-text">
-
-                
-                    <p class="first"> I  love the Psalms because they speak to every season of life. When I am happy, thankful, worried, discouraged, or searching for peace,
-                       I can find words in the Psalms that express what is in my heart.
-                        The Psalms remind me that I am not alone.
-
-                        They teach me to trust God during difficult times, to be thankful during good times, and to keep my faith when I don't understand what is happening.
-                        What I love most is that the Psalms are honest. They show joy, fear, sadness, hope, and faith. They remind me that I can bring my true feelings to God and still trust Him.
-                        For me, the Psalms are more than just words on a page. They are a source of encouragement, peace, wisdom, and faith that I can return to again and again.
-
-                    </p>
-
+        <section id="hero">
+        <h1>Hi, I'm Michael Worku</h1>
+        <p>Front-End Developer • Building Modern, Responsive Web Experiences</p>
+        </section>
+        <section id="projects">
+            <div class="project-card">
+                <img  src="movie.png" alt="movie">
+            <h3>Movie Streaming App</h3>
+            <p>A modern streaming UI with responsive card, hover effects and clean layout</p>
+                <div class="buttons">
+                <a href="/moviestreaming/index.html"> Live Demo</a>
+                <a href="#">Source code</a>
                 </div>
-               
+            </div>
+            <div class="project-card">
+                <img src="psalms150.webp" alt="psalm">
+            <h3>Psalms Website</h3>
+            <p>A responsive digital experience inspired by the Book of Psalms, featuring a clean layout, typography, and interactive navigation.</p>
+                <div class="buttons">
+                <a href='/psalmswebsite/index.html'>Live Demo</a>
+                <a href="">Source code</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="img3.jpg" alt="food">
+            <h3>Restaurant Website</h3>
+            <p>Responsive restaurant website featuring a hero section, menu layout, reusable components, and mobile-friendly CSS..</p>
+                <div class="buttons">
+                <a href="/restaurantwebsite/index1.html">Live Demo</a>
+                <a href="#">Source code</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="/coffeeshopwebsite/images/coffee.png" alt="food">
+            <h3>Coffee shop website</h3>
+            <p> </p>
+                <div class="buttons">
+                <a href="/coffeeshopwebsite/index.html">Live Demo</a>
+                <a href="">Source code</a>
+                </div>
+                </div>
+            <div class="project-card">
+                <img src="/hometown/images/Denver.jpg" alt="food">
+            <h3>Home Town website</h3>
+            <p>Visit denver website</p>
+                <div class="buttons">
+                <a href="/hometown/index-3.html">Live Demo</a>
+                <a href="#">Source code</a>
+                </div>
 
-
+            </div>
+            <div class="weather-app">
+                <img src="/weatherapp/images/clouds.png" alt="food">
+            <h3>Weather app</h3>
+            <p>weather website</p>
+                <div class="buttons">
+                <a href="/weatherapp/index.html">Live Demo</a>
+                <a href="#">Source code</a>
+                </div>
+            </section>
+            <section id="skills">
+            <h2>Skills</h2>
+                <div class="skill-list">
+                <div class="skill">HTML</div>
+                <div class="skill">CSS</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">Responsive Design</div>
+                <div class="skill">Git - Github</div>
+                <div class="skill">Deployment</div>
+                <div class="skill">React(Learning)</div>
+                </div>
             </section>
 
-
-
-        </main>
-        <footer>
-        <p>© Michael Worku 2026</p>
-        <p>A personal project inspired by the Psalms.</p>
-        </footer>
-    </body>
-</html>
+        </body>
+    </html>
